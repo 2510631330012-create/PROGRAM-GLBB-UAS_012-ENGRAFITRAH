@@ -1,0 +1,55 @@
+import matplotlib.pyplot as plt
+
+#=================================
+# Program simulasi GLBB (Gerak lurus berubah beraturan)
+#=================================
+
+print("=== PROGRAM SIMULASI GLBB ===")
+print("Simulasi posisi dan kecepatan terhadap waktu\n")
+
+# input dari pengguna
+s0 = float(input("Masukkan posisi awal (meter): "))
+v0 = float(input("Masukkan kecepatan awal (m/s): "))
+a = float(input("Masukkan percepatan (m/s^2): "))
+t_akhir = float(input("Masukkan waktu simulasi (detik): "))
+
+# List untuk menyimpan hasil
+waktu = []
+posisi = []
+kecepatan = []
+
+# Perhitungan dengan looping
+t = 0
+while t <= t_akhir:
+
+  # Rumus GLBB
+  s = s0 + v0*t + 0.5*a*t*t
+  v = v0 + a*t
+
+  waktu.append(t)
+  posisi.append(s)
+  kecepatan.append(v)
+
+  # Contoh penggunaan IF condition
+  if v < 0:
+    print(f" Pada t={t} s, kecepatan negatif: benda bergerak berlawanan arah.")
+
+  t += 1 # increment waktu tiap 1 detik
+
+  # ==============================
+  # Output perhitungan
+  # ==============================
+  print("\n=== HASIL PERHITUNGAN ===")
+  for i in range(len(waktu)):
+    print(f"t={waktu[i]} s | s={posisi[i]:.2f} m | v={kecepatan[i]:.2f} m/s")
+
+  # ===================================
+  # Plot grafik
+  # ===================================
+  plt.figure(figsize=(10,5))
+  plt.plot(waktu, posisi, marker='o')
+  plt.title("Grafik Posisi terhadap Waktu (GLBB)")
+  plt.xlabel("Waktu (s)")
+  plt.ylabel("Posisi (m)")
+  plt.grid(True)
+  plt.show()
